@@ -1,0 +1,65 @@
+{% extends "base/base.html" %}
+
+{% block title %}Panel de Delegado | OMM Oaxaca{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Delegate Header Banner (Pink/Orange Theme) -->
+    <div class="bg-gradient-to-r from-pink-600 via-rose-600 to-orange-500 rounded-2xl shadow-lg p-6 md:p-8 text-white mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-white/10 rounded-2xl flex items-center justify-center text-3xl font-extrabold border border-white/20 shadow-inner">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 bg-pink-500/30 text-pink-100 rounded-full text-xs font-semibold tracking-wider uppercase mb-1 border border-pink-300/20">
+                        Panel de Delegado (Rosa / Naranja)
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-bold">Información Regional y Estadísticas</h1>
+                    <p class="text-pink-100 text-sm mt-0.5">
+                        <i class="fa-solid fa-chart-line mr-1 opacity-80"></i> Supervisión de participación por municipio y escuela en el Estado de Oaxaca.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-center">
+                    <span class="block text-xs uppercase text-pink-200 tracking-wider font-medium">Inscripciones Totales</span>
+                    <span class="text-2xl font-black text-white mt-0.5">{{ total_inscriptions }}</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl border border-white/20 text-center">
+                    <span class="block text-xs uppercase text-pink-200 tracking-wider font-medium">Escuelas Participantes</span>
+                    <span class="text-2xl font-black text-white mt-0.5">{{ schools_count }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Regional Overview Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6">
+        <div class="border-b border-gray-100 pb-4">
+            <h2 class="text-base font-bold text-gray-900">Eventos Activos en la Región</h2>
+            <p class="text-xs text-gray-500">Resumen de convocatorias registradas en Oaxaca</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for ev in events %}
+            <div class="border border-pink-100 rounded-xl p-4 bg-pink-50/30 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-pink-600 bg-pink-100 px-2 py-0.5 rounded">
+                        {{ ev.get_category_display }}
+                    </span>
+                    <h3 class="text-sm font-bold text-gray-900 mt-1">{{ ev.name }}</h3>
+                    <p class="text-xs text-gray-500">Año: {{ ev.year }}</p>
+                </div>
+                <div class="text-right">
+                    <span class="block text-xs font-bold text-pink-700">{{ ev.inscriptions.count }} inscritos</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

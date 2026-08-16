@@ -1,0 +1,106 @@
+{% extends "base/base.html" %}
+
+{% block title %}Olimpiada Mexicana de Matemáticas en Oaxaca - Portal Oficial{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-oaxacaNavy via-oaxacaDarkBlue to-oaxacaBlue text-white py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="inline-block px-3.5 py-1.5 bg-sky-500/20 text-sky-200 border border-sky-400/30 rounded-full text-xs font-semibold tracking-wider uppercase mb-4">
+                Portal Oficial OMM Oaxaca
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight font-serif leading-tight">
+                Impulsando el Talento Matemático en Oaxaca
+            </h1>
+            <p class="mt-4 text-lg text-sky-100 font-normal leading-relaxed">
+                Plataforma oficial para inscripciones, consulta de folios, entrenamientos y publicaciones de resultados de las Olimpiadas de Matemáticas en el Estado de Oaxaca.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <a href="{% url 'register' %}" class="px-6 py-3.5 bg-oaxacaYellow hover:bg-amber-500 text-gray-900 font-bold rounded-xl shadow-lg transition duration-200">
+                    Inscribirme Ahora
+                </a>
+                <a href="{% url 'omm' %}" class="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-sm transition duration-200">
+                    Conoce Convocatorias
+                </a>
+            </div>
+        </div>
+
+        <div class="hidden md:flex justify-center">
+            <div class="w-80 h-80 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl p-6 flex flex-col justify-center items-center text-center space-y-4">
+                <div class="w-20 h-20 bg-oaxacaYellow text-gray-900 rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <h3 class="text-2xl font-bold">Olimpiada {{ events.first.year|default:"2026" }}</h3>
+                <p class="text-xs text-sky-200">Inscripciones abiertas para estudiantes de educación básica y media superior.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Active Competitions Grid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-extrabold text-gray-900 font-serif">Nuestras Olimpiadas y Concursos</h2>
+        <p class="mt-2 text-sm text-gray-600">Explora los diferentes certámenes coordinados por el Comité Estatal de la OMM en Oaxaca.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- OMM -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition">
+            <div>
+                <span class="w-12 h-12 rounded-xl bg-blue-100 text-oaxacaBlue flex items-center justify-center font-bold text-xl mb-4">
+                    OMM
+                </span>
+                <h3 class="text-lg font-bold text-gray-900">OMM Estatal</h3>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Concurso estatal tradicional orientado a estudiantes de nivel bachillerato y secundaria alta.</p>
+            </div>
+            <a href="{% url 'omm' %}" class="mt-6 inline-flex items-center text-xs font-bold text-oaxacaBlue hover:text-oaxacaDarkBlue">
+                Ver Detalles <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+
+        <!-- OMMFEM -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition">
+            <div>
+                <span class="w-12 h-12 rounded-xl bg-purple-100 text-ommfemPurple flex items-center justify-center font-bold text-xl mb-4">
+                    OMMFEM
+                </span>
+                <h3 class="text-lg font-bold text-gray-900">OMMFEM Femenil</h3>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Olimpiada Mexicana Femenil de Matemáticas, fomentando la inclusión y liderazgo femenino.</p>
+            </div>
+            <a href="{% url 'ommfem' %}" class="mt-6 inline-flex items-center text-xs font-bold text-ommfemPurple hover:text-purple-900">
+                Ver Detalles <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+
+        <!-- ONMAPSB -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition">
+            <div>
+                <span class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl mb-4">
+                    ONMAPS
+                </span>
+                <h3 class="text-lg font-bold text-gray-900">ONMAPSB</h3>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Olimpiada Nacional de Matemáticas para Alumnos de Primaria y Secundaria Básica.</p>
+            </div>
+            <a href="{% url 'onmapsb' %}" class="mt-6 inline-flex items-center text-xs font-bold text-emerald-600 hover:text-emerald-800">
+                Ver Detalles <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+
+        <!-- OMMEB -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition">
+            <div>
+                <span class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">
+                    OMMEB
+                </span>
+                <h3 class="text-lg font-bold text-gray-900">OMMEB Básica</h3>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Olimpiada Mexicana de Matemáticas para Educación Básica.</p>
+            </div>
+            <a href="{% url 'ommeb' %}" class="mt-6 inline-flex items-center text-xs font-bold text-amber-600 hover:text-amber-800">
+                Ver Detalles <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
