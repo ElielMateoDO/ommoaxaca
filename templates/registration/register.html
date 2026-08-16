@@ -1,0 +1,161 @@
+{% extends "base/base.html" %}
+
+{% block title %}Registro de Usuario | OMM Oaxaca{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-3xl w-full bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-gradient-to-tr from-oaxacaBlue to-oaxacaDarkBlue rounded-2xl flex items-center justify-center text-white font-bold text-2xl mx-auto shadow-lg mb-4">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Crear Cuenta en OMM Oaxaca</h2>
+            <p class="mt-2 text-sm text-gray-600">
+                Selecciona tu tipo de perfil e ingresa tus datos para registrarte
+            </p>
+        </div>
+
+        <form action="{% url 'register' %}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Role Selection -->
+            <div>
+                <label class="block text-sm font-bold text-gray-800 mb-3">1. Tipo de Cuenta <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="relative border-2 border-blue-200 rounded-xl p-4 flex items-center space-x-3 cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition bg-blue-50/50">
+                        <input type="radio" name="role" value="estudiante" checked class="h-4 w-4 text-oaxacaBlue focus:ring-oaxacaBlue border-gray-300">
+                        <div>
+                            <span class="block text-sm font-bold text-blue-900"><i class="fa-solid fa-graduation-cap text-oaxacaBlue mr-1"></i> Estudiante (Azul)</span>
+                            <span class="block text-xs text-blue-700">Para concursantes de primaria, secundaria o bachillerato.</span>
+                        </div>
+                    </label>
+
+                    <label class="relative border-2 border-emerald-200 rounded-xl p-4 flex items-center space-x-3 cursor-pointer hover:border-emerald-500 hover:bg-emerald-50 transition bg-emerald-50/50">
+                        <input type="radio" name="role" value="maestro" class="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-gray-300">
+                        <div>
+                            <span class="block text-sm font-bold text-emerald-900"><i class="fa-solid fa-chalkboard-user text-emerald-600 mr-1"></i> Maestro / Tutor (Verde)</span>
+                            <span class="block text-xs text-emerald-700">Para profesores y asesores que inscriben a múltiples alumnos.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Credentials Section -->
+            <div class="border-t border-gray-100 pt-6">
+                <h3 class="text-sm font-bold text-gray-800 mb-4">2. Credenciales de Acceso</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nombre de Usuario <span class="text-red-500">*</span></label>
+                        <input type="text" name="username" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="ej. juan_perez">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Correo Electrónico <span class="text-red-500">*</span></label>
+                        <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Contraseña <span class="text-red-500">*</span></label>
+                        <input type="password" name="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Confirmar Contraseña <span class="text-red-500">*</span></label>
+                        <input type="password" name="password_confirm" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="••••••••">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Data Section -->
+            <div class="border-t border-gray-100 pt-6">
+                <h3 class="text-sm font-bold text-gray-800 mb-4">3. Datos Personales y Escolares</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nombre(s) <span class="text-red-500">*</span></label>
+                        <input type="text" name="first_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Apellido(s) <span class="text-red-500">*</span></label>
+                        <input type="text" name="last_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">CURP</label>
+                        <input type="text" name="curp" maxlength="18" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm uppercase focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="18 caracteres">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Teléfono de Contacto</label>
+                        <input type="text" name="phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="951 123 4567">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nivel Educativo</label>
+                        <select name="level" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue">
+                            <option value="">Selecciona...</option>
+                            <option value="Primaria">Primaria</option>
+                            <option value="Secundaria">Secundaria</option>
+                            <option value="Bachillerato">Bachillerato</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Grado Escolar</label>
+                        <input type="text" name="grade" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue" placeholder="ej. 2do Año">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Talla de Playera</label>
+                        <select name="shirt_size" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue">
+                            <option value="">Selecciona...</option>
+                            <option value="XS">XS - Extra Pequeña</option>
+                            <option value="S">S - Pequeña</option>
+                            <option value="M">M - Mediana</option>
+                            <option value="L">L - Grande</option>
+                            <option value="XL">XL - Extra Grande</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Escuela</label>
+                        <select name="school_id" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue">
+                            <option value="">Selecciona o busca tu escuela...</option>
+                            {% for school in schools %}
+                            <option value="{{ school.id }}">{{ school.name }} ({{ school.municipality }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event & Documents Section -->
+            <div class="border-t border-gray-100 pt-6">
+                <h3 class="text-sm font-bold text-gray-800 mb-4">4. Inscripción Inicial y Documentación (Opcional)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Inscribir directamente a Olimpiada</label>
+                        <select name="event_id" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-oaxacaBlue focus:border-oaxacaBlue">
+                            <option value="">Solo crear cuenta por ahora</option>
+                            {% for event in events %}
+                            <option value="{{ event.id }}">{{ event.name }} ({{ event.year }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Archivo CURP (PDF / Imagen)</label>
+                        <input type="file" name="curp_file" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Constancia de Estudios (PDF / Imagen)</label>
+                        <input type="file" name="constancia_file" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-6">
+                <button type="submit" class="w-full py-3 px-4 border border-transparent rounded-lg text-sm font-bold text-white bg-oaxacaBlue hover:bg-oaxacaDarkBlue shadow-md transition duration-200">
+                    Completar Registro
+                </button>
+            </div>
+        </form>
+
+        <div class="border-t border-gray-100 pt-6 mt-6 text-center text-sm text-gray-600">
+            ¿Ya tienes una cuenta registrada?
+            <a href="{% url 'login' %}" class="font-bold text-oaxacaBlue hover:text-oaxacaDarkBlue transition ml-1">
+                Inicia Sesión aquí
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

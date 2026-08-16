@@ -1,0 +1,15 @@
+{% extends "base/base.html" %}
+{% block title %}OMM Estatal | OMM Oaxaca{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+        <h1 class="text-3xl font-extrabold text-oaxacaDarkBlue font-serif mb-4">Olimpiada Mexicana de Matemáticas (OMM Estatal)</h1>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+            La Olimpiada Mexicana de Matemáticas es un programa de la Sociedad Matemática Mexicana (SMM) que promueve el estudio de las matemáticas en forma creativa.
+        </p>
+        <div class="flex gap-4">
+            <a href="{% url 'register' %}" class="px-6 py-3 bg-oaxacaBlue text-white font-bold rounded-xl text-sm hover:bg-oaxacaDarkBlue transition">Inscribirse en OMM</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

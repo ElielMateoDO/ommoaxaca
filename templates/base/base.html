@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Olimpiada Mexicana de Matemáticas en Oaxaca{% endblock %}</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ommPink: '#ec4899',
+                        ommRose: '#f43f5e',
+                        ommYellow: '#f59e0b',
+                        ommAmber: '#fbbf24',
+                        oaxacaBlue: '#0284c7',
+                        oaxacaDarkBlue: '#0c4a6e',
+                        ommfemPurple: '#8944e2',
+                        oaxacaNavy: '#0f3854',
+                        oaxacaRed: '#e11d48',
+                        ommblue: '#e1f3ff',
+                        ommwhite: '#f6f9fd',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Top Navbar -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Brand / Logo -->
+                <a href="{% url 'index' %}" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-oaxacaBlue rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        OMM
+                    </div>
+                    <div>
+                        <span class="block font-bold text-gray-900 text-lg leading-tight">OMM OAXACA</span>
+                        <span class="block text-xs text-gray-500 font-medium">Olimpiada Mexicana de Matemáticas</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-700">
+                    <a href="{% url 'index' %}" class="hover:text-oaxacaBlue transition">Inicio</a>
+                    <a href="{% url 'omm' %}" class="hover:text-oaxacaBlue transition">OMM</a>
+                    <a href="{% url 'ommfem' %}" class="hover:text-ommfemPurple transition">OMMFEM</a>
+                    <a href="{% url 'onmapsb' %}" class="hover:text-oaxacaBlue transition">ONMAPSB</a>
+                    <a href="{% url 'ommeb' %}" class="hover:text-oaxacaBlue transition">OMMEB</a>
+                    <a href="{% url 'entrenate' %}" class="hover:text-oaxacaBlue transition">Entrénate</a>
+                    <a href="{% url 'contacto' %}" class="hover:text-oaxacaBlue transition">Contacto</a>
+                </nav>
+
+                <!-- Auth Buttons / User Profile -->
+                <div class="flex items-center space-x-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-oaxacaBlue hover:bg-oaxacaDarkBlue transition shadow-sm">
+                            <i class="fa-solid fa-gauge-high mr-2"></i> Mi Dashboard
+                        </a>
+                        <form action="{% url 'logout' %}" method="post" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="p-2 text-gray-500 hover:text-red-600 rounded-lg hover:bg-gray-100 transition" title="Cerrar Sesión">
+                                <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-oaxacaBlue transition">
+                            Iniciar Sesión
+                        </a>
+                        <a href="{% url 'register' %}" class="px-4 py-2 text-sm font-semibold text-white bg-oaxacaBlue rounded-lg hover:bg-oaxacaDarkBlue shadow-sm transition">
+                            Registrarse
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        {% for message in messages %}
+        <div class="p-4 mb-3 rounded-lg shadow-sm text-sm font-medium flex items-center justify-between {% if message.tags == 'error' %}bg-red-50 text-red-700 border border-red-200{% elif message.tags == 'success' %}bg-emerald-50 text-emerald-700 border border-emerald-200{% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+            <div class="flex items-center">
+                <i class="fa-solid {% if message.tags == 'error' %}fa-circle-xmark{% elif message.tags == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %} text-lg mr-3"></i>
+                <span>{{ message }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-oaxacaBlue">OMM Oaxaca</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Promoviendo el talento matemático en el estado de Oaxaca, impulsando el desarrollo académico y la sana competencia.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Convocatorias</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="{% url 'omm' %}" class="hover:text-white transition">OMM Estatal</a></li>
+                        <li><a href="{% url 'ommfem' %}" class="hover:text-white transition">OMMFEM Femenil</a></li>
+                        <li><a href="{% url 'onmapsb' %}" class="hover:text-white transition">ONMAPSB</a></li>
+                        <li><a href="{% url 'ommeb' %}" class="hover:text-white transition">OMMEB Básica</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Enlaces Legales</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="{% url 'reglamento' %}" class="hover:text-white transition">Reglamento General</a></li>
+                        <li><a href="{% url 'terminos' %}" class="hover:text-white transition">Términos y Condiciones</a></li>
+                        <li><a href="{% url 'privacidad' %}" class="hover:text-white transition">Aviso de Privacidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Contacto</h4>
+                    <p class="text-sm text-gray-400 mb-2"><i class="fa-solid fa-envelope mr-2"></i> contacto@ommoaxaca.org</p>
+                    <p class="text-sm text-gray-400"><i class="fa-solid fa-location-dot mr-2"></i> Oaxaca de Juárez, Oaxaca.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+                &copy; {% now "Y" %} Olimpiada Mexicana de Matemáticas en Oaxaca. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

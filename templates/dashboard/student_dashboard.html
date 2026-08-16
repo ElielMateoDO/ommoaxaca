@@ -1,0 +1,293 @@
+{% extends "base/base.html" %}
+
+{% block title %}Dashboard del Estudiante | OMM Oaxaca{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Student Header Banner (Blue Theme) -->
+    <div class="bg-gradient-to-r from-oaxacaBlue via-sky-600 to-oaxacaDarkBlue rounded-2xl shadow-lg p-6 md:p-8 text-white mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-white/10 rounded-2xl flex items-center justify-center text-3xl font-extrabold border border-white/20 shadow-inner">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 bg-blue-500/30 text-blue-100 rounded-full text-xs font-semibold tracking-wider uppercase mb-1 border border-blue-300/20">
+                        Perfil Estudiante (Azul)
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-bold">{{ student.get_full_name|default:student.username }}</h1>
+                    <p class="text-blue-100 text-sm mt-0.5">
+                        <i class="fa-solid fa-envelope mr-1 opacity-80"></i> {{ student.email }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Action or Status -->
+            <div class="bg-white/10 backdrop-blur-md px-5 py-3 rounded-xl border border-white/20 text-center sm:text-right">
+                <span class="block text-xs uppercase text-blue-200 tracking-wider font-medium">Estatus de Participante</span>
+                <span class="text-lg font-extrabold text-emerald-300 flex items-center justify-center sm:justify-end mt-0.5">
+                    <i class="fa-solid fa-circle-check mr-2"></i> Cuenta Activa
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+        <!-- Left Sidebar: Profile Details -->
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+                <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider border-b border-gray-100 pb-3 flex items-center">
+                    <i class="fa-solid fa-id-card text-oaxacaBlue mr-2"></i> Datos del Alumno
+                </h3>
+
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <span class="block text-xs text-gray-400 font-medium">Nivel Escolar</span>
+                        <span class="font-bold text-gray-800">{{ student.level|default:"No especificado" }}</span>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs text-gray-400 font-medium">Grado Escolar</span>
+                        <span class="font-bold text-gray-800">{{ student.grade|default:"No especificado" }}</span>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs text-gray-400 font-medium">CURP</span>
+                        <span class="font-mono font-semibold text-gray-700 bg-gray-50 px-2 py-1 rounded border border-gray-200 text-xs inline-block">
+                            {{ student.curp|default:"Pendiente" }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs text-gray-400 font-medium">Talla de Playera</span>
+                        <span class="font-bold text-gray-800">{{ student.get_shirt_size_display|default:"No seleccionada" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Navigation Links -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-1">
+                <a href="#resumen" class="flex items-center px-4 py-2.5 text-sm font-semibold rounded-xl text-oaxacaBlue bg-blue-50">
+                    <i class="fa-solid fa-chart-pie w-5 mr-3"></i> Resumen
+                </a>
+                <a href="#folios" class="flex items-center px-4 py-2.5 text-sm font-semibold rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                    <i class="fa-solid fa-ticket w-5 mr-3"></i> Mis Folios e Inscripciones
+                </a>
+                <a href="#medallero" class="flex items-center px-4 py-2.5 text-sm font-semibold rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                    <i class="fa-solid fa-award w-5 mr-3"></i> Medallero y Resultados
+                </a>
+                <a href="#documentos" class="flex items-center px-4 py-2.5 text-sm font-semibold rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                    <i class="fa-solid fa-folder-open w-5 mr-3"></i> Documentos Subidos
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="lg:col-span-3 space-y-8" id="resumen">
+
+            <!-- Announcements Section -->
+            {% if announcements %}
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+                <h3 class="text-base font-bold text-amber-900 flex items-center mb-3">
+                    <i class="fa-solid fa-bullhorn text-amber-600 mr-2 text-lg"></i> Avisos Importantes
+                </h3>
+                <div class="space-y-3">
+                    {% for ann in announcements %}
+                    <div class="bg-white p-4 rounded-xl border border-amber-100 shadow-sm">
+                        <h4 class="font-bold text-gray-900 text-sm">{{ ann.title }}</h4>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">{{ ann.content }}</p>
+                        <span class="text-[10px] text-gray-400 mt-2 block">{{ ann.created_at|date:"d M Y, H:i" }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Inscriptions & Folios Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6" id="folios">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-900">Mis Folios e Inscripciones</h2>
+                        <p class="text-xs text-gray-500">Eventos en los que estás participando</p>
+                    </div>
+
+                    {% if active_events %}
+                    <form action="{% url 'student_inscribe' %}" method="POST" class="flex items-center space-x-2">
+                        {% csrf_token %}
+                        <select name="event_id" required class="text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-oaxacaBlue">
+                            <option value="">Selecciona Evento para Inscribirte...</option>
+                            {% for ev in active_events %}
+                            <option value="{{ ev.id }}">{{ ev.name }} ({{ ev.year }})</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="px-3 py-2 bg-oaxacaBlue text-white rounded-lg text-xs font-bold hover:bg-oaxacaDarkBlue transition">
+                            Inscribirme
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+
+                {% if inscriptions %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for insc in inscriptions %}
+                    <div class="border-2 border-blue-100 rounded-2xl p-5 bg-gradient-to-br from-blue-50/50 to-white relative overflow-hidden">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <span class="px-2.5 py-1 bg-oaxacaBlue text-white text-[10px] font-extrabold tracking-wider rounded-md uppercase">
+                                    {{ insc.event.get_category_display }}
+                                </span>
+                                <h3 class="text-base font-extrabold text-gray-900 mt-2">{{ insc.event.name }}</h3>
+                                <p class="text-xs text-gray-500 font-medium">Escuela: {{ insc.school.name|default:"Sin Escuela Registrada" }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Unique Folio Banner -->
+                        <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-bold">Folio Único</span>
+                                <span class="font-mono text-base font-extrabold text-oaxacaDarkBlue tracking-widest">{{ insc.folio }}</span>
+                            </div>
+
+                            <!-- Tutor Indicator -->
+                            <div class="text-right">
+                                <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-bold">Indicador de Tutor</span>
+                                <span class="inline-flex items-center text-xs font-bold {% if insc.teacher %}text-emerald-700 bg-emerald-50 border border-emerald-200{% else %}text-blue-700 bg-blue-50 border border-blue-200{% endif %} px-2.5 py-0.5 rounded-full mt-0.5">
+                                    <i class="fa-solid {% if insc.teacher %}fa-user-tie mr-1{% else %}fa-user-check mr-1{% endif %}"></i>
+                                    {{ insc.tutor_name }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-gray-500 text-sm">
+                    <i class="fa-solid fa-ticket text-3xl text-gray-300 mb-2 block"></i>
+                    Aún no tienes folios ni inscripciones registradas a eventos activos.
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Results & Medals Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6" id="medallero">
+                <div class="border-b border-gray-100 pb-4">
+                    <h2 class="text-lg font-bold text-gray-900">Resultados y Medallero Histórico</h2>
+                    <p class="text-xs text-gray-500">Historial de exámenes, clasificaciones y reconocimientos</p>
+                </div>
+
+                {% if qualified_results %}
+                <!-- Qualification Card -->
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6 text-emerald-900 flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-emerald-500 text-white rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-md">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-emerald-900">¡Felicidades, pasaste a la siguiente etapa!</h3>
+                        <p class="text-xs text-emerald-700 mt-1">
+                            Has clasificado exitosamente en una o más evaluaciones. Consulta la tabla de resultados a continuación para más detalle.
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if results %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-xs font-bold text-gray-500 uppercase">
+                                <th class="py-3 px-4">Examen / Evento</th>
+                                <th class="py-3 px-4">Puntaje Obtenido</th>
+                                <th class="py-3 px-4 text-center">Estatus Clasificación</th>
+                                <th class="py-3 px-4 text-center">Medalla / Reconocimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            {% for res in results %}
+                            <tr class="hover:bg-gray-50/80 transition">
+                                <td class="py-3.5 px-4 font-bold text-gray-900">
+                                    {{ res.exam.name }}
+                                    <span class="block text-xs font-normal text-gray-500">{{ res.exam.event.name }}</span>
+                                </td>
+                                <td class="py-3.5 px-4 font-extrabold text-oaxacaDarkBlue">
+                                    {{ res.score }} / {{ res.exam.max_score }} pts
+                                </td>
+                                <td class="py-3.5 px-4 text-center">
+                                    {% if res.is_qualified %}
+                                    <span class="inline-flex items-center px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full border border-emerald-300">
+                                        <i class="fa-solid fa-check-circle mr-1"></i> Clasificado
+                                    </span>
+                                    {% else %}
+                                    <span class="inline-flex items-center px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
+                                        Participante
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td class="py-3.5 px-4 text-center font-bold">
+                                    {% if res.medal != 'NONE' %}
+                                    <span class="inline-flex items-center px-3 py-1 bg-amber-100 text-amber-900 text-xs font-extrabold rounded-full border border-amber-300">
+                                        <i class="fa-solid fa-medal mr-1 text-amber-600"></i> {{ res.get_medal_display }}
+                                    </span>
+                                    {% else %}
+                                    <span class="text-xs text-gray-400 font-normal">Sin Medalla</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-8 text-gray-500 text-sm">
+                    <i class="fa-solid fa-square-poll-vertical text-3xl text-gray-300 mb-2 block"></i>
+                    No hay calificaciones publicadas aún para tus evaluaciones.
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Documents Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4" id="documentos">
+                <div class="border-b border-gray-100 pb-4">
+                    <h2 class="text-lg font-bold text-gray-900">Documentos e Expediente</h2>
+                    <p class="text-xs text-gray-500">Estado de la documentación cargada para validación</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 border rounded-xl flex items-center justify-between {% if student.curp_file %}border-emerald-200 bg-emerald-50/50{% else %}border-gray-200 bg-gray-50{% endif %}">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-file-pdf text-2xl {% if student.curp_file %}text-emerald-600{% else %}text-gray-400{% endif %}"></i>
+                            <div>
+                                <span class="block text-xs font-bold text-gray-900">Documento CURP</span>
+                                <span class="block text-[11px] text-gray-500">
+                                    {% if student.curp_file %}Subido correctamente{% else %}Pendiente de subir{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        {% if student.curp_file %}
+                        <a href="{{ student.curp_file.url }}" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition">Ver</a>
+                        {% endif %}
+                    </div>
+
+                    <div class="p-4 border rounded-xl flex items-center justify-between {% if student.constancia_file %}border-emerald-200 bg-emerald-50/50{% else %}border-gray-200 bg-gray-50{% endif %}">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-file-pdf text-2xl {% if student.constancia_file %}text-emerald-600{% else %}text-gray-400{% endif %}"></i>
+                            <div>
+                                <span class="block text-xs font-bold text-gray-900">Constancia de Estudios</span>
+                                <span class="block text-[11px] text-gray-500">
+                                    {% if student.constancia_file %}Subido correctamente{% else %}Pendiente de subir{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        {% if student.constancia_file %}
+                        <a href="{{ student.constancia_file.url }}" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition">Ver</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
